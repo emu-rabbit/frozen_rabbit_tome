@@ -28,7 +28,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: lts/*
+          node-version: '24.x'
           cache: 'npm'
           
       - name: Cache node modules
@@ -36,7 +36,7 @@ jobs:
         id: nm-cache
         with:
           path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node-24-${{ hashFiles('**/package-lock.json') }}
           
       - name: Install dependencies
         if: steps.nm-cache.outputs.cache-hit != 'true'
@@ -90,7 +90,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: lts/*
+          node-version: '24.x'
           cache: 'npm'
 
       - name: Resolve deployment branches
